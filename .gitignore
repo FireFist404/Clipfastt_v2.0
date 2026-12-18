@@ -1,0 +1,34 @@
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+env/
+
+# Media & generated outputs (never commit raw footage or heavy sheets)
+raw_videos/*
+!raw_videos/.gitkeep
+output/*
+!output/.gitkeep
+*.mp4
+*.mov
+*.mkv
+*.webm
+*.avi
+*.m4v
+*.jpg
+*.jpeg
+*.png
+*.tmp
+
+# Notebooks & OS clutter
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db

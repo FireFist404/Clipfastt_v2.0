@@ -1,0 +1,24 @@
+# Clipfastt v2.0
+
+> Two-stage, API-key-free gameplay and video analysis pipeline for professional short-form editors (Adobe After Effects, Premiere Pro, DaVinci Resolve) and AI-assisted editing workflows. Stage 1 (`v4`) performs fast CPU adaptive scanning into timestamped 4x5 contact sheets; Stage 2 (`v4max`) scores frames locally on GPU using `nvidia/Nemotron-3.5-Rerank-1B-BF16` to rank highlights and export NLE markers + AI edit briefs.
+
+## Core Architecture
+- [README.md](README.md): Project overview, installation, Colab & CLI quickstart, presets, and NLE workflow.
+- [AGENTS.md](AGENTS.md): Authoritative instructions for AI coding agents and AI video-editing assistants reading this repository or its outputs.
+- [docs/OUTPUT_SCHEMA.md](docs/OUTPUT_SCHEMA.md): Exact schemas for `v4` telemetry JSON/CSV and `v4max` ranked CSV, NLE markers CSV, details JSON, and AI edit briefs.
+- [docs/AI_EDIT_PROMPT.md](docs/AI_EDIT_PROMPT.md): Ready-to-use prompt template for turning Clipfastt outputs into frame-accurate 60fps After Effects, Premiere Pro, or DaVinci Resolve timelines.
+
+## Source Code
+- [src/v4_scanner.py](src/v4_scanner.py): Stage 1 CPU visual scanner (`0.50s` interval + MAD/percentile visual-change peak detection + `±0.25s` peak brackets + 4x5 JPEG contact sheets + atomic JSON/CSV checkpoints).
+- [src/v4max_scout.py](src/v4max_scout.py): Stage 2 GPU highlight scout (`nvidia/Nemotron-3.5-Rerank-1B-BF16`, `fast`/`balanced`/`max` presets, persistent OOM-safe batching, BF16/FP32 precision guard, SMPTE/60fps NLE marker CSV, AI edit brief, and Top-40 gallery).
+
+## Configuration & Notebooks
+- [configs/queries_presets.json](configs/queries_presets.json): Reusable highlight query packs (`fps_shooter`, `melee_brawler`, `anime_action`, `cinematic_montage`, `bugs_and_performance`).
+- [colab/01_v4_Scanner.ipynb](colab/01_v4_Scanner.ipynb): Ready-to-run Google Colab CPU notebook for Stage 1.
+- [colab/02_v4max_Nemotron_Scout.ipynb](colab/02_v4max_Nemotron_Scout.ipynb): Ready-to-run Google Colab GPU notebook for Stage 2.
+
+## Key Technical Invariants
+- Stage 1 outputs and original source videos are strictly read-only during Stage 2.
+- `Nemotron-3.5-Rerank-1B-BF16` MUST run in `bfloat16` (if GPU supports it) or `float32` — never `float16` (Ministral3 backbone overflows to NaN in FP16).
+- Nemotron outputs raw logits (higher = more relevant; negative values are normal).
+- All checkpoints write to `.tmp` and atomically `os.replace()` for crash-proof Colab resume.

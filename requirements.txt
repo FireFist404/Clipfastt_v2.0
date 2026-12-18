@@ -1,0 +1,10 @@
+# Stage 1 (v4 CPU Scanner)
+opencv-python-headless>=4.9.0
+numpy>=1.26.0
+pillow>=10.0.0
+
+# Stage 2 (v4max Local GPU Highlight Scout — Nemotron-3.5-Rerank-1B-BF16)
+torch>=2.3.0
+torchvision>=0.18.0
+transformers>=5.12.0
+accelerate>=0.34.0

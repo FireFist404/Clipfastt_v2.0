@@ -1,0 +1,31 @@
+{
+  "description": "Reusable Nemotron-3.5-Rerank-1B visual highlight query packs for v4max.",
+  "presets": {
+    "fps_shooter": [
+      "headshot elimination, killstreak popup banner, or multi-kill feed",
+      "intense close-range gunfight, sniper scope shot, or grenade explosion",
+      "victory celebration, match stats screen, or weapon loadout showcase"
+    ],
+    "melee_brawler": [
+      "fast melee slash elimination, blade duel, or multi-kill combat highlight",
+      "thrown weapon hit with glowing motion trail or critical strike impact",
+      "match over victory podium, crate unboxing reel, or rare weapon skin"
+    ],
+    "anime_action": [
+      "flashy anime ultimate attack, glowing energy slash, or massive explosion",
+      "giant anime boss battle, raid monster fight, or arena clash",
+      "gacha summon animation, rare mythic reveal, or transformation aura",
+      "victory banner, mission complete popup, or rare reward screen"
+    ],
+    "cinematic_montage": [
+      "dramatic wide-angle environment pan, scenic lighting, or clean transition frame",
+      "high-energy climax moment with bright visual effects and motion",
+      "clean title card, victory pose, or dramatic ending shot"
+    ],
+    "bugs_and_performance": [
+      "frame rate drop, lag stutter warning, or low fps counter on screen",
+      "visual glitch, physics bug, or unexpected character ragdoll moment",
+      "crash dialog, freeze frame, or network disconnect alert"
+    ]
+  }
+}
